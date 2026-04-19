@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Characteristics of Meaningful Learning — Howland, Jonassen & Marra (2014)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #ffffff;
+    --bg2: #f5f4f0;
+    --border: rgba(0,0,0,0.12);
+    --border-strong: rgba(0,0,0,0.25);
+    --text-primary: #1a1a18;
+    --text-secondary: #5f5e5a;
+    --text-tertiary: #9c9a92;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1c1c1a;
+      --bg2: #252523;
+      --border: rgba(255,255,255,0.1);
+      --border-strong: rgba(255,255,255,0.22);
+      --text-primary: #e8e6df;
+      --text-secondary: #a8a69e;
+      --text-tertiary: #6e6c66;
+    }
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 700px;
+  }
+
+  header {
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+
+  header p {
+    font-size: 13px;
+    color: var(--text-tertiary);
+  }
+
+  .hint {
+    font-size: 12px;
+    color: var(--text-tertiary);
+    text-align: center;
+    margin-bottom: 6px;
+  }
+
+  .wrap {
+    position: relative;
+    width: 100%;
+  }
+
+  .diagram { width: 100%; display: block; }
+
+  .tooltip {
+    position: absolute;
+    width: 220px;
+    background: var(--bg);
+    border: 0.5px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    padding: 12px 14px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .18s ease;
+    z-index: 10;
+  }
+  .tooltip.visible { opacity: 1; }
+
+  .tt-bar { height: 3px; border-radius: 2px; margin-bottom: 8px; width: 100%; }
+  .tt-label { font-size: 11px; font-weight: 500; letter-spacing: .04em; color: var(--text-tertiary); text-transform: uppercase; margin-bottom: 3px; }
+  .tt-title { font-size: 14px; font-weight: 500; color: var(--text-primary); margin-bottom: 2px; }
+  .tt-sub { font-size: 12px; color: var(--text-secondary); font-style: italic; margin-bottom: 6px; }
+  .tt-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.55; margin: 0; }
+
+  .node-hit { cursor: pointer; }
+  .node-hit:hover rect, .node-hit:focus rect { opacity: .82; outline: none; }
+
+  .ref {
+    font-size: 11px;
+    color: var(--text-tertiary);
+    text-align: right;
+    margin-top: 10px;
+  }
+  .ref em { font-style: italic; }
+
+  @media (prefers-color-scheme: dark) {
+    .node-active rect   { fill: #2e2a55 !important; stroke: #7F77DD !important; }
+    .node-active text.node-title { fill: #CECBF6 !important; }
+    .node-active text.node-sub   { fill: #AFA9EC !important; }
+
+    .node-constructive rect  { fill: #0a2e22 !important; stroke: #1D9E75 !important; }
+    .node-constructive text.node-title { fill: #9FE1CB !important; }
+    .node-constructive text.node-sub   { fill: #5DCAA5 !important; }
+
+    .node-cooperative rect  { fill: #341610 !important; stroke: #D85A30 !important; }
+    .node-cooperative text.node-title { fill: #F5C4B3 !important; }
+    .node-cooperative text.node-sub   { fill: #F0997B !important; }
+
+    .node-authentic rect  { fill: #2e1f08 !important; stroke: #BA7517 !important; }
+    .node-authentic text.node-title { fill: #FAC775 !important; }
+    .node-authentic text.node-sub   { fill: #EF9F27 !important; }
+
+    .node-intentional rect  { fill: #0a1e35 !important; stroke: #378ADD !important; }
+    .node-intentional text.node-title { fill: #B5D4F4 !important; }
+    .node-intentional text.node-sub   { fill: #85B7EB !important; }
+
+    text.center-label { fill: #AFA9EC !important; }
+    polygon, line { stroke: #AFA9EC !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Characteristics of Meaningful Learning</h1>
+    <p>Howland, Jonassen &amp; Marra (2014)</p>
+  </header>
+
+  <p class="hint">Hover over each node to explore</p>
+
+  <div class="wrap" id="wrap">
+    <svg class="diagram" viewBox="0 0 680 430" role="img" xmlns="http://www.w3.org/2000/svg">
+      <title>Characteristics of Meaningful Learning — interactive pentagon</title>
+      <desc>Five interconnected characteristics arranged as a pentagon: Active, Constructive, Cooperative, Authentic, Intentional. Hover each node for details.</desc>
+
+      <!-- connector lines -->
+      <line x1="340" y1="76" x2="556" y2="224" stroke="#7F77DD" stroke-width="0.8" opacity="0.3"/>
+      <line x1="340" y1="76" x2="468" y2="368" stroke="#7F77DD" stroke-width="0.8" opacity="0.3"/>
+      <line x1="340" y1="76" x2="212" y2="368" stroke="#7F77DD" stroke-width="0.8" opacity="0.3"/>
+      <line x1="340" y1="76" x2="124" y2="224" stroke="#7F77DD" stroke-width="0.8" opacity="0.3"/>
+      <line x1="556" y1="224" x2="468" y2="368" stroke="#7F77DD" stroke-width="0.8" opacity="0.3"/>
+      <line x1="556" y1="224" x2="212" y2="368" stroke="#7F77DD" stroke-width="0.8" opacity="0.3"/>
+      <line x1="556" y1="224" x2="124" y2="224" stroke="#7F77DD" stroke-width="0.8" opacity="0.3"/>
+      <line x1="468" y1="368" x2="212" y2="368" stroke="#7F77DD" stroke-width="0.8" opacity="0.3"/>
+      <line x1="468" y1="368" x2="124" y2="224" stroke="#7F77DD" stroke-width="0.8" opacity="0.3"/>
+      <line x1="212" y1="368" x2="124" y2="224" stroke="#7F77DD" stroke-width="0.8" opacity="0.3"/>
+
+      <!-- pentagon outline -->
+      <polygon points="340,52 568,222 476,390 204,390 112,222" fill="none" stroke="#7F77DD" stroke-width="1.2" opacity="0.45"/>
+
+      <!-- centre label -->
+      <text class="center-label" x="340" y="216" text-anchor="middle" font-size="13" font-weight="500" fill="#7F77DD">Meaningful</text>
+      <text class="center-label" x="340" y="232" text-anchor="middle" font-size="13" font-weight="500" fill="#7F77DD">Learning</text>
+
+      <!-- Active -->
+      <g class="node-hit node-active" tabindex="0" data-node="active"
+         onmouseenter="show(event,'active')" onmouseleave="hide()" onfocus="show(event,'active')" onblur="hide()">
+        <rect x="270" y="36" width="140" height="52" rx="10" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+        <text class="node-title" x="340" y="57" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#3C3489">Active</text>
+        <text class="node-sub" x="340" y="74" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#534AB7">Manipulative / Observant</text>
+      </g>
+
+      <!-- Constructive -->
+      <g class="node-hit node-constructive" tabindex="0" data-node="constructive"
+         onmouseenter="show(event,'constructive')" onmouseleave="hide()" onfocus="show(event,'constructive')" onblur="hide()">
+        <rect x="490" y="198" width="152" height="52" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+        <text class="node-title" x="566" y="219" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#085041">Constructive</text>
+        <text class="node-sub" x="566" y="236" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#0F6E56">Articulative / Reflective</text>
+      </g>
+
+      <!-- Cooperative -->
+      <g class="node-hit node-cooperative" tabindex="0" data-node="cooperative"
+         onmouseenter="show(event,'cooperative')" onmouseleave="hide()" onfocus="show(event,'cooperative')" onblur="hide()">
+        <rect x="386" y="350" width="164" height="52" rx="10" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+        <text class="node-title" x="468" y="371" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#712B13">Cooperative</text>
+        <text class="node-sub" x="468" y="388" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#993C1D">Collaborative / Conversational</text>
+      </g>
+
+      <!-- Authentic -->
+      <g class="node-hit node-authentic" tabindex="0" data-node="authentic"
+         onmouseenter="show(event,'authentic')" onmouseleave="hide()" onfocus="show(event,'authentic')" onblur="hide()">
+        <rect x="130" y="350" width="164" height="52" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+        <text class="node-title" x="212" y="371" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#633806">Authentic</text>
+        <text class="node-sub" x="212" y="388" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#854F0B">Complex / Contextual</text>
+      </g>
+
+      <!-- Intentional -->
+      <g class="node-hit node-intentional" tabindex="0" data-node="intentional"
+         onmouseenter="show(event,'intentional')" onmouseleave="hide()" onfocus="show(event,'intentional')" onblur="hide()">
+        <rect x="38" y="198" width="172" height="52" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+        <text class="node-title" x="124" y="219" text-anchor="middle" dominant-baseline="central" font-size="14" font-weight="500" fill="#0C447C">Intentional</text>
+        <text class="node-sub" x="124" y="236" text-anchor="middle" dominant-baseline="central" font-size="11" fill="#185FA5">Goal-directed / Regulatory</text>
+      </g>
+    </svg>
+
+    <div class="tooltip" id="tt" role="tooltip">
+      <div class="tt-bar" id="tt-bar"></div>
+      <div class="tt-label" id="tt-label"></div>
+      <div class="tt-title" id="tt-title"></div>
+      <div class="tt-sub" id="tt-sub"></div>
+      <p class="tt-desc" id="tt-desc"></p>
+    </div>
+  </div>
+
+  <p class="ref">Howland, J. L., Jonassen, D., &amp; Marra, R. M. (2014). <em>Meaningful learning with technology</em> (4th ed.). Pearson.</p>
+</div>
+
+<script>
+const data = {
+  active: {
+    label: 'Active',
+    title: 'Manipulative & Observant',
+    sub: 'Learners act on the environment',
+    desc: 'Learners engage physically or virtually — manipulating tools, objects, and systems — rather than passively receiving information. Observation of cause-and-effect transforms activity into genuine inquiry.',
+    bar: '#7F77DD'
+  },
+  constructive: {
+    label: 'Constructive',
+    title: 'Articulative & Reflective',
+    sub: 'Learners build on prior knowledge',
+    desc: 'Meaningful learners integrate new experiences with existing schemas. By articulating what they know and reflecting on how their thinking has shifted, they actively construct — not just absorb — understanding.',
+    bar: '#1D9E75'
+  },
+  cooperative: {
+    label: 'Cooperative',
+    title: 'Collaborative & Conversational',
+    sub: 'Learning is a social process',
+    desc: 'Learners negotiate meaning with peers, share perspectives, and build shared understanding through dialogue. Conversation — not just collaboration — is central: ideas are tested, challenged, and refined together.',
+    bar: '#D85A30'
+  },
+  authentic: {
+    label: 'Authentic',
+    title: 'Complex & Contextual',
+    sub: 'Tasks mirror real-world problems',
+    desc: 'Authentic learning embeds tasks in genuine contexts that reflect the complexity and ambiguity of real life. Situatedness provides the relevance that supports transfer; decontextualised tasks rarely produce durable understanding.',
+    bar: '#BA7517'
+  },
+  intentional: {
+    label: 'Intentional',
+    title: 'Goal-directed & Self-regulatory',
+    sub: 'Learners pursue and monitor goals',
+    desc: 'Learners must be aware of and actively pursuing a cognitive goal. Metacognitive self-regulation — setting targets, monitoring progress, adjusting strategies — transforms activity into purposeful, self-directed learning.',
+    bar: '#378ADD'
+  }
+};
+
+const tt = document.getElementById('tt');
+let hideTimer;
+
+function show(e, key) {
+  clearTimeout(hideTimer);
+  const d = data[key];
+  document.getElementById('tt-bar').style.background = d.bar;
+  document.getElementById('tt-label').textContent = d.label;
+  document.getElementById('tt-title').textContent = d.title;
+  document.getElementById('tt-sub').textContent = d.sub;
+  document.getElementById('tt-desc').textContent = d.desc;
+
+  const wrap = document.getElementById('wrap');
+  const wr = wrap.getBoundingClientRect();
+  const tr = e.currentTarget.getBoundingClientRect();
+
+  const ttW = 220, ttH = 185;
+  let left = tr.left - wr.left + tr.width / 2 - ttW / 2;
+  let top  = tr.top  - wr.top  - ttH - 10;
+
+  if (left < 4) left = 4;
+  if (left + ttW > wr.width - 4) left = wr.width - ttW - 4;
+  if (top < 4) top = tr.top - wr.top + tr.height + 10;
+
+  tt.style.left = left + 'px';
+  tt.style.top  = top  + 'px';
+  tt.classList.add('visible');
+}
+
+function hide() {
+  hideTimer = setTimeout(() => tt.classList.remove('visible'), 120);
+}
+</script>
+</body>
+</html>
